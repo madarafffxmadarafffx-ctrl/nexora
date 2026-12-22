@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1d">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>NEXORA</title>
+<style>
+:root{--bg:#100d1d;--panel:#1c1730;--panel2:#26203d;--purple:#9b72ff;--text:#f5f1ff;--muted:#aaa1c3;--border:#39304f;--green:#6ee7b7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:40px}
+header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#100d1df2;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.tag,.small{color:var(--muted);font-size:12px}
+main{max-width:850px;margin:auto;padding:18px}
+.hero{padding:25px 20px;border-radius:20px;background:linear-gradient(135deg,#38245e,#1b1730 75%);margin-bottom:22px}
+.hero h1{margin:0 0 10px;font-size:29px}
+.hero p{color:#d0c5e9;line-height:1.5}
+.section-title{margin:25px 0 14px;font-size:20px}
+input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:15px;outline:none;margin:6px 0 12px}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 16px;background:var(--purple);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+button.danger{background:#713c50}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:16px;min-width:0}
+.card h3{margin:5px 0 8px;font-size:16px}
+.card p{color:var(--muted);font-size:13px;line-height:1.5}
+.icon{font-size:25px}
+.page{display:none}
+.page.active{display:block}
+.back{margin:5px 0 15px}
+.result{background:var(--panel2);padding:14px;border-radius:12px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.item{background:var(--panel2);border:1px solid var(--border);padding:12px;border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item span{overflow-wrap:anywhere}
+.lesson{border:1px solid var(--border);padding:15px;border-radius:13px;margin:10px 0;background:var(--panel)}
+.lesson p{line-height:1.6;color:#d2cce0}
+.option{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);margin:8px 0;font-weight:normal}
+.score{color:var(--green);font-weight:bold}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+@media(max-width:480px){main{padding:14px}.grid{gap:9px}.card{padding:13px}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="logo">NEXORA<span>.</span></div><div class="tag">Explore • Learn • Create</div></div>
+<div class="tag">VERSION 2.0</div>
+</header>
+<main>
+<div id="homePage" class="page active">
+<div class="hero">
+<h1>Explore a Smarter Everyday Life.</h1>
+<p>Learn new skills, solve problems, organize your day and explore useful tools — all in one place.</p>
+</div>
+<input id="homeSearch" placeholder="Search tools, learning, notes..." oninput="searchFeatures()">
+<div id="searchMessage" class="small"></div>
+<h2 class="section-title">Explore NEXORA</h2>
+<div class="grid">
+<div class="card feature" data-search="calculator maths mathematics calculation smart tools numbers"><div class="icon">🧮</div><h3>Smart Tools</h3><p>Calculate everyday maths.</p><button onclick="openPage('toolsPage')">Open</button></div>
+<div class="card feature" data-search="planner daily tasks schedule organize routine"><div class="icon">📅</div><h3>Daily Planner</h3><p>Organize your daily tasks.</p><button onclick="openPage('plannerPage')">Open</button></div>
+<div class="card feature" data-search="learning education lessons science geography coding english cybersecurity quiz"><div class="icon">📚</div><h3>Learning Hub</h3><p>Explore topics and take quizzes.</p><button onclick="openPage('learningPage')">Open</button></div>
+<div class="card feature" data-search="problem solver help solutions study technology everyday"><div class="icon">💡</div><h3>Problem Solver</h3><p>Get basic guidance for common problems.</p><button onclick="openPage('problemPage')">Open</button></div>
+<div class="card feature" data-search="translator language translate tamil hindi english spanish french"><div class="icon">🌍</div><h3>Translator</h3><p>Translate text between languages.</p><button onclick="openPage('translatorPage')">Open</button></div>
+<div class="card feature" data-search="assistant ai chatbot questions answers help"><div class="icon">🤖</div><h3>Assistant</h3><p>Ask questions and get basic offline answers.</p><button onclick="openPage('assistantPage')">Open</button></div>
+<div class="card feature" data-search="notes maker writing save ideas notebook"><div class="icon">📝</div><h3>Notes Maker</h3><p>Write and save your notes.</p><button onclick="openPage('notesPage')">Open</button></div>
+</div>
+</div>
+
+<section id="toolsPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>🧮 Smart Calculator</h2>
+<p class="small">Supports +, -, ×, ÷ and brackets.</p>
+<input id="calcInput" placeholder="Example: (25 + 15) * 2">
+<button onclick="calculate()">Calculate</button>
+<div id="calcResult" class="result">Your answer will appear here.</div>
+</section>
+
+<section id="plannerPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>📅 Daily Planner</h2>
+<input id="taskInput" placeholder="Enter a task...">
+<button onclick="addTask()">Add Task</button>
+<div id="taskStats" class="result">Loading tasks...</div>
+<div id="taskList"></div>
+</section>
+
+<section id="learningPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>📚 Learning Hub</h2>
+<p class="small">Choose a topic, read a lesson and test your understanding.</p>
+<div id="lessonList"></div>
+<div id="quizArea"></div>
+</section>
+
+<section id="problemPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>💡 Problem Solver</h2>
+<select id="problemCategory">
+<option value="everyday">Everyday Life</option>
+<option value="maths">Maths</option>
+<option value="study">Study</option>
+<option value="technology">Technology</option>
+<option value="safety">Online Safety</option>
+</select>
+<textarea id="problemInput" placeholder="Describe your question..."></textarea>
+<button onclick="solveProblem()">Get Guidance</button>
+<div id="problemResult" class="result">Your guidance will appear here.</div>
+</section>
+
+<section id="translatorPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>🌍 Translator</h2>
+<label class="small">From</label>
+<select id="fromLang">
+<option value="en">English</option><option value="ta">Tamil</option><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ml">Malayalam</option><option value="kn">Kannada</option><option value="bn">Bengali</option><option value="mr">Marathi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh-CN">Chinese</option><option value="ru">Russian</option><option value="id">Indonesian</option><option value="tr">Turkish</option><option value="th">Thai</option><option value="vi">Vietnamese</option>
+</select>
+<label class="small">To</label>
+<select id="toLang">
+<option value="ta">Tamil</option><option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ml">Malayalam</option><option value="kn">Kannada</option><option value="bn">Bengali</option><option value="mr">Marathi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh-CN">Chinese</option><option value="ru">Russian</option><option value="id">Indonesian</option><option value="tr">Turkish</option><option value="th">Thai</option><option value="vi">Vietnamese</option>
+</select>
+<textarea id="translateInput" placeholder="Enter text to translate..."></textarea>
+<button id="translateButton" onclick="translateText()">Translate</button>
+<div id="translateResult" class="result">Translation will appear here.</div>
+<p class="small">Uses an external translation service. Avoid entering passwords or private information.</p>
+</section>
+
+<section id="assistantPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>🤖 NEXORA Assistant</h2>
+<p class="small">Basic offline assistant. This is not a generative AI model.</p>
+<div id="chatHistory" class="result">Hello! Ask me about learning, coding, time management or online safety.</div>
+<input id="assistantInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') askAssistant()">
+<button onclick="askAssistant()">Send</button>
+<button class="secondary" onclick="clearChat()">Clear Chat</button>
+</section>
+
+<section id="notesPage" class="page">
+<button class="secondary back" onclick="goHome()">← Home</button>
+<h2>📝 Notes Maker</h2>
+<input id="noteTitle" placeholder="Note title">
+<textarea id="noteInput" placeholder="Write your note..."></textarea>
+<button onclick="addNote()">Save Note</button>
+<div id="notesList"></div>
+</section>
+<footer>NEXORA. — Explore a Smarter Everyday Life.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$(id).classList.add('active');
+window.scrollTo(0,0);
+if(id==='plannerPage')renderTasks();
+if(id==='notesPage')renderNotes();
+if(id==='learningPage')renderLessons();
+}
+function goHome(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$('homePage').classList.add('active');
+$('homeSearch').value='';
+searchFeatures();
+window.scrollTo(0,0);
+}
+function readStore(key,fallback){
+try{const value=JSON.parse(localStorage.getItem(key));return Array.isArray(value)?value:fallback}catch(e){return fallback}
+}
+function saveStore(key,value){
+try{localStorage.setItem(key,JSON.stringify(value))}catch(e){alert('Could not save. Device storage may be full.')}
+}
+
+/* SMART SEARCH */
+function searchFeatures(){
+const q=$('homeSearch').value.toLowerCase().trim();
+let count=0;
+document.querySelectorAll('.feature').forEach(card=>{
+const text=(card.innerText+' '+card.dataset.search).toLowerCase();
+const show=!q||q.split(/\s+/).some(word=>text.includes(word));
+card.style.display=show?'':'none';
+if(show)count++;
+});
+$('searchMessage').textContent=q?count+' matching feature(s)':'';
+}
+
+/* CALCULATOR */
+function calculate(){
+const input=$('calcInput').value.replace(/×/g,'*').replace(/÷/g,'/');
+if(!input.trim()){$('calcResult').textContent='Enter a calculation first.';return}
+try{
+const tokens=input.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
+if(!tokens||tokens.join('')!==input.replace(/\s/g,''))throw Error();
+let i=0;
+function expression(){
+let value=term();
+while(tokens[i]==='+'||tokens[i]==='-'){
+const op=tokens[i++],right=term();
+value=op==='+'?value+right:value-right;
+}
+return value;
+}
+function term(){
+let value=factor();
+while(tokens[i]==='*'||tokens[i]==='/'){
+const op=tokens[i++],right=factor();
+if(op==='/'&&right===0)throw Error();
+value=op==='*'?value*right:value/right;
+}
+return value;
+}
+function factor(){
+if(tokens[i]==='-'){i++;return-factor()}
+if(tokens[i]==='+'){i++;return factor()}
+if(tokens[i]==='('){
+i++;const value=expression();
+if(tokens[i++]!==')')throw Error();
+return value;
+}
+const token=tokens[i++];
+if(token===undefined||!/^\d+(?:\.\d+)?$/.test(token))throw Error();
+return Number(token);
+}
+const answer=expression();
+if(i!==tokens.length||!Number.isFinite(answer))throw Error();
+$('calcResult').textContent='Answer: '+answer;
+}catch(e){$('calcResult').textContent='Invalid calculation. Example: (25 + 15) * 2'}
+}
+
+/* DAILY PLANNER */
+function getTasks(){return readStore('nexora_tasks',[])}
+function addTask(){
+const text=$('taskInput').value.trim();
+if(!text)return alert('Enter a task first.');
+const tasks=getTasks();
+tasks.push({text,done:false});
+saveStore('nexora_tasks',tasks);
+$('taskInput').value='';
+renderTasks();
+}
+function toggleTask(index){
+const tasks=getTasks();
+if(!tasks[index])return;
+tasks[index].done=!tasks[index].done;
+saveStore('nexora_tasks',tasks);
+renderTasks();
+}
+function deleteTask(index){
+const tasks=getTasks();
+tasks.splice(index,1);
+saveStore('nexora_tasks',tasks);
+renderTasks();
+}
+function renderTasks(){
+const tasks=getTasks(),done=tasks.filter(t=>t.done).length;
+$('taskStats').textContent=`Total: ${tasks.length} | Completed: ${done} | Pending: ${tasks.length-done}`;
+$('taskList').innerHTML='';
+tasks.forEach((task,i)=>{
+const row=document.createElement('div');row.className='item';
+const label=document.createElement('span');
+label.textContent=(task.done?'✓ ':'')+task.text;
+if(task.done)label.style.textDecoration='line-through';
+const controls=document.createElement('div');
+const check=document.createElement('button');check.className='secondary';check.textContent=task.done?'Undo':'Done';check.onclick=()=>toggleTask(i);
+const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteTask(i);
+controls.append(check,del);row.append(label,controls);$('taskList').append(row);
+});
+}
+
+/* LEARNING HUB */
+const lessons=[
+{title:'Coding Basics',icon:'💻',text:'Coding is writing instructions that a computer can follow. HTML creates webpage structure, CSS controls appearance, and JavaScript adds interactions.',question:'Which language commonly adds interactions to a webpage?',options:['HTML','CSS','JavaScript'],answer:2,explain:'JavaScript is commonly used to make webpages interactive.'},
+{title:'English Learning',icon:'🔤',text:'Build English step by step. Learn useful words, practise short sentences and read a little every day. “I am learning” means you are studying something now.',question:'Which sentence is correct?',options:['I learning English','I am learning English','I learns English'],answer:1,explain:'“I am learning English” is grammatically correct.'},
+{title:'Cybersecurity Awareness',icon:'🔐',text:'Cybersecurity helps protect devices, accounts and information. Use strong unique passwords, enable two-step verification and never share one-time codes.',question:'Should you share your one-time password?',options:['Yes','No','Only with strangers'],answer:1,explain:'Never share an OTP.'},
+{title:'AI & Technology',icon:'🤖',text:'Artificial Intelligence is technology that can perform tasks such as recognizing patterns, processing language and making predictions. AI tools can make mistakes.',question:'Can AI tools sometimes make mistakes?',options:['Yes','No','Never'],answer:0,explain:'AI can produce incorrect information. Verify important claims.'},
+{title:'Science Basics',icon:'🔬',text:'Science uses observation, questions and experiments to understand the natural world. A fair experiment changes one factor at a time.',question:'What is an important part of science?',options:['Guessing only','Observation','Avoiding evidence'],answer:1,explain:'Observation helps us collect evidence.'},
+{title:'Geography',icon:'🌏',text:'Geography explores Earth, including continents, oceans, countries, climate and people. The Pacific Ocean is the largest ocean on Earth.',question:'Which is the largest ocean?',options:['Atlantic','Indian','Pacific'],answer:2,explain:'The Pacific Ocean is the largest.'},
+{title:'Money Basics',icon:'💰',text:'A budget is a plan for how money will be used. It helps people understand income, spending and savings. Compare needs and wants before making a purchase.',question:'What does a budget help you do?',options:['Plan spending','Create unlimited money','Avoid all planning'],answer:0,explain:'A budget helps plan income and spending.'},
+{title:'Critical Thinking',icon:'🧠',text:'Critical thinking means examining information carefully. Ask who created a claim, what evidence supports it and whether reliable sources agree.',question:'What should you check before believing a claim?',options:['Only popularity','Supporting evidence','Its colour'],answer:1,explain:'Evidence is more useful than popularity alone.'}
+];
+let currentQuiz=null;
+function renderLessons(){
+$('lessonList').innerHTML='';
+lessons.forEach((lesson,i)=>{
+const box=document.createElement('div');box.className='lesson';
+const title=document.createElement('h3');title.textContent=lesson.icon+' '+lesson.title;
+const desc=document.createElement('p');desc.textContent=lesson.text;
+const btn=document.createElement('button');btn.textContent='Start Lesson & Quiz';btn.onclick=()=>startQuiz(i);
+box.append(title,desc,btn);$('lessonList').append(box);
+});
+}
+function startQuiz(index){
+currentQuiz=index;
+const lesson=lessons[index];
+$('quizArea').innerHTML='';
+const box=document.createElement('div');box.className='lesson';
+const heading=document.createElement('h3');heading.textContent='Quick Quiz: '+lesson.title;
+const question=document.createElement('p');question.textContent=lesson.question;
+box.append(heading,question);
+lesson.options.forEach((option,i)=>{
+const btn=document.createElement('button');btn.className='option';btn.textContent=option;btn.onclick=()=>checkQuiz(i);box.append(btn);
+});
+$('quizArea').append(box);
+box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function checkQuiz(choice){
+if(currentQuiz===null)return;
+const lesson=lessons[currentQuiz],correct=choice===lesson.answer;
+const result=document.createElement('div');result.className='result';
+result.textContent=correct?'Correct! Score: 1 / 1':'Not quite. Score: 0 / 1';
+const explain=document.createElement('p');explain.textContent=lesson.explain;
+const retry=document.createElement('button');retry.textContent='Try Again';retry.onclick=()=>startQuiz(currentQuiz);
+result.append(explain,retry);
+$('quizArea').innerHTML='';$('quizArea').append(result);
+}
+
+/* PROBLEM SOLVER */
+function solveProblem(){
+const category=$('problemCategory').value,text=$('problemInput').value.trim();
+if(!text){$('problemResult').textContent='Please describe your question.';return}
+const replies={
+everyday:'Break the problem into smaller steps. Identify what you can control, consider safe options and ask a trusted person for help when needed.',
+maths:'Write down the known values, identify what you need to find, choose the relevant operation and check your calculation.',
+study:'Choose one small topic, study it for a focused period, take a short break and test yourself without looking at the notes.',
+technology:'Check the exact error message, restart the app if appropriate, confirm your connection and use official help documentation.',
+safety:'Do not share passwords, OTPs or personal details. Stop interacting with suspicious messages and use official reporting or support channels.'
+};
+$('problemResult').textContent=replies[category]+' This is general guidance; more detail may be needed for your specific question.';
+}
+
+/* TRANSLATOR */
+async function translateText(){
+const text=$('translateInput').value.trim(),from=$('fromLang').value,to=$('toLang').value;
+if(!text){$('translateResult').textContent='Enter text first.';return}
+if(from===to){$('translateResult').textContent=text;return}
+$('translateButton').disabled=true;$('translateButton').textContent='Translating...';$('translateResult').textContent='Please wait...';
+try{
+const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(from+'|'+to);
+const response=await fetch(url);
+if(!response.ok)throw Error();
+const data=await response.json(),translated=data.responseData&&data.responseData.translatedText;
+if(!translated)throw Error();
+$('translateResult').textContent=translated;
+}catch(e){$('translateResult').textContent='Translation unavailable. Check your internet connection or try again later.'}
+finally{$('translateButton').disabled=false;$('translateButton').textContent='Translate'}
+}
+
+/* BASIC OFFLINE ASSISTANT */
+function askAssistant(){
+const input=$('assistantInput').value.trim();
+if(!input)return;
+const q=input.toLowerCase();
+let answer='I do not have a prepared answer for that yet. Try asking about coding, learning, study habits, online safety or planning.';
+if(/hello|hi |hey|vanakkam/.test(q))answer='Hello! Welcome to NEXORA. What would you like to learn today?';
+else if(q.includes('coding')||q.includes('html'))answer='HTML builds webpage structure, CSS styles it and JavaScript adds interactions. Start with a small webpage and practise one concept at a time.';
+else if(q.includes('cyber')||q.includes('hack'))answer='Learn cybersecurity legally: begin with networking, operating systems, basic programming and defensive security. Practise only in systems you own or have permission to test.';
+else if(q.includes('study')||q.includes('learn'))answer='Choose one clear topic, study a small section, write a short summary and test yourself. Consistent practice helps.';
+else if(q.includes('password')||q.includes('otp')||q.includes('scam'))answer='Never share passwords or OTPs. Be careful with unexpected links and verify requests using official websites or apps.';
+else if(q.includes('time')||q.includes('planner'))answer='Write down your important tasks, choose the most important one first and divide large tasks into smaller steps.';
+else if(q.includes('ai'))answer='AI means Artificial Intelligence. It can help with language, patterns and problem-solving, but its answers should be checked.';
+else if(q.includes('money')||q.includes('budget'))answer='A simple budget tracks money coming in and money going out. Separate essential needs from optional spending.';
+const history=$('chatHistory'),row=document.createElement('p');
+row.textContent='You: '+input+'\nNEXORA: '+answer;
+history.append(row);$('assistantInput').value='';history.scrollTop=history.scrollHeight;
+}
+function clearChat(){$('chatHistory').textContent='Chat cleared. Ask me a question!'}
+
+/* NOTES */
+function getNotes(){return readStore('nexora_notes',[])}
+function addNote(){
+const title=$('noteTitle').value.trim(),body=$('noteInput').value.trim();
+if(!title&&!body)return alert('Write a title or note first.');
+const notes=getNotes();notes.unshift({title:title||'Untitled',body});
+saveStore('nexora_notes',notes);
+$('noteTitle').value='';$('noteInput').value='';renderNotes();
+}
+function deleteNote(index){
+const notes=getNotes();notes.splice(index,1);saveStore('nexora_notes',notes);renderNotes();
+}
+function renderNotes(){
+const notes=getNotes();$('notesList').innerHTML='';
+if(!notes.length){$('notesList').textContent='No saved notes yet.';return}
+notes.forEach((note,i)=>{
+const box=document.createElement('div');box.className='lesson';
+const title=document.createElement('h3');title.textContent=note.title||'Untitled';
+const body=document.createElement('p');body.textContent=note.body||'';
+const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteNote(i);
+box.append(title,body,del);$('notesList').append(box);
+});
+}
+
+/* INITIAL LOAD */
+renderLessons();
+searchFeatures();
+</script>
+
+<!-- NEXORA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("NEXORA Service Worker registered"))
+      .catch((error) => console.error("NEXORA Service Worker error:", error));
+  });
+}
+</script>
+</body>
+</html>
