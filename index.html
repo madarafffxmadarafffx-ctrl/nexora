@@ -3,69 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100d1d">
+<meta name="theme-color" content="#0c0918">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>NEXORA</title>
+<title>NEXORA — Explore Beyond</title>
+
 <style>
-:root{--bg:#100d1d;--panel:#1c1730;--panel2:#26203d;--purple:#9b72ff;--text:#f5f1ff;--muted:#aaa1c3;--border:#39304f;--green:#6ee7b7}
+:root{
+--bg:#0c0918;
+--panel:#171328;
+--panel2:#211a38;
+--purple:#a78bfa;
+--purple2:#8055ed;
+--text:#f8f6ff;
+--muted:#aaa2c4;
+--border:#342b4e;
+--green:#6ee7b7;
+--red:#fb7185;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:40px}
-header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#100d1df2;z-index:5}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:radial-gradient(ellipse at top,#21153d 0%,var(--bg) 48%);
+color:var(--text);
+min-height:100vh;
+padding-bottom:35px;
+}
+header{
+position:sticky;top:0;z-index:10;
+padding:15px 20px;
+display:flex;align-items:center;justify-content:space-between;
+background:#0c0918ed;
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--purple)}
-.tag,.small{color:var(--muted);font-size:12px}
-main{max-width:850px;margin:auto;padding:18px}
-.hero{padding:25px 20px;border-radius:20px;background:linear-gradient(135deg,#38245e,#1b1730 75%);margin-bottom:22px}
-.hero h1{margin:0 0 10px;font-size:29px}
-.hero p{color:#d0c5e9;line-height:1.5}
-.section-title{margin:25px 0 14px;font-size:20px}
-input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:15px;outline:none;margin:6px 0 12px}
-textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:11px;padding:12px 16px;background:var(--purple);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-button.secondary{background:var(--panel2);border:1px solid var(--border)}
+.tag{font-size:11px;color:var(--muted);margin-top:5px}
+.version{
+font-size:10px;color:var(--purple);
+border:1px solid var(--border);
+padding:7px 10px;border-radius:20px;
+}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{
+position:relative;overflow:hidden;
+padding:27px 22px;
+border:1px solid #57417c;
+border-radius:23px;
+background:linear-gradient(135deg,#412568,#211737 60%,#171328);
+margin-bottom:22px;
+}
+.hero:after{
+content:"✦";position:absolute;
+right:22px;top:20px;
+font-size:75px;color:#ffffff16;
+}
+.hero h1{font-size:29px;line-height:1.2;margin:0 0 12px}
+.hero p{color:#d4c8ec;line-height:1.6;font-size:14px;max-width:500px}
+.hero-label{
+color:#d8c5ff;font-size:10px;
+letter-spacing:2px;font-weight:bold;
+margin-bottom:12px;
+}
+.section-title{font-size:20px;margin:27px 0 14px}
+input,textarea,select{
+width:100%;padding:14px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--panel);
+color:var(--text);
+font-size:15px;outline:none;
+margin:6px 0 12px;
+}
+input:focus,textarea:focus,select:focus{
+border-color:var(--purple);
+box-shadow:0 0 0 3px #a78bfa18;
+}
+textarea{min-height:105px;resize:vertical}
+button{
+border:0;border-radius:11px;
+padding:12px 16px;
+background:linear-gradient(135deg,var(--purple),var(--purple2));
+color:white;font-weight:bold;
+cursor:pointer;margin:4px 3px 4px 0;
+transition:.2s;
+}
+button:active{transform:scale(.96)}
+button.secondary{
+background:var(--panel2);
+border:1px solid var(--border);
+}
 button.danger{background:#713c50}
 button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:16px;min-width:0}
-.card h3{margin:5px 0 8px;font-size:16px}
-.card p{color:var(--muted);font-size:13px;line-height:1.5}
-.icon{font-size:25px}
-.page{display:none}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+}
+.card{
+background:linear-gradient(145deg,#1d1732,#151124);
+border:1px solid var(--border);
+padding:17px;border-radius:17px;
+min-width:0;
+transition:transform .2s,border-color .2s;
+animation:appear .4s ease both;
+}
+.card:active{transform:scale(.98)}
+.card:hover{border-color:#7956b7}
+.card h3{margin:10px 0 7px;font-size:16px}
+.card p{color:var(--muted);font-size:12px;line-height:1.5;min-height:35px}
+.icon{font-size:27px}
+.card button{width:100%;margin-top:8px}
+.page{display:none;animation:appear .3s ease}
 .page.active{display:block}
 .back{margin:5px 0 15px}
-.result{background:var(--panel2);padding:14px;border-radius:12px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
-.item{background:var(--panel2);border:1px solid var(--border);padding:12px;border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.result{
+background:var(--panel2);
+border:1px solid var(--border);
+padding:14px;border-radius:13px;
+margin-top:12px;line-height:1.6;
+overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.item{
+background:var(--panel2);
+border:1px solid var(--border);
+padding:12px;border-radius:12px;
+margin:9px 0;display:flex;
+justify-content:space-between;gap:10px;
+align-items:center;
+}
 .item span{overflow-wrap:anywhere}
-.lesson{border:1px solid var(--border);padding:15px;border-radius:13px;margin:10px 0;background:var(--panel)}
-.lesson p{line-height:1.6;color:#d2cce0}
-.option{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);margin:8px 0;font-weight:normal}
-.score{color:var(--green);font-weight:bold}
-footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
-@media(max-width:480px){main{padding:14px}.grid{gap:9px}.card{padding:13px}.hero h1{font-size:25px}}
+.lesson{
+border:1px solid var(--border);
+padding:16px;border-radius:14px;
+margin:11px 0;background:var(--panel);
+}
+.lesson p{line-height:1.7;color:#d2cce0;font-size:14px}
+.option{
+display:block;width:100%;text-align:left;
+background:var(--panel2);
+border:1px solid var(--border);
+margin:8px 0;font-weight:normal;
+}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+footer{
+text-align:center;color:var(--muted);
+padding:30px 10px;font-size:12px;
+border-top:1px solid var(--border);
+margin-top:35px;
+}
+.empty{
+text-align:center;padding:22px;
+color:var(--muted);
+background:var(--panel);
+border:1px dashed var(--border);
+border-radius:14px;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(9px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero{padding:35px}
+}
+@media(max-width:380px){
+main{padding:12px}
+.grid{gap:8px}
+.card{padding:12px}
+.card h3{font-size:14px}
+.hero h1{font-size:25px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div><div class="logo">NEXORA<span>.</span></div><div class="tag">Explore • Learn • Create</div></div>
-<div class="tag">VERSION 2.0</div>
+<div>
+<div class="logo">NEXORA<span>.</span></div>
+<div class="tag">EXPLORE • LEARN • CREATE</div>
+</div>
+<div class="version">VERSION 3.0</div>
 </header>
+
 <main>
+
 <div id="homePage" class="page active">
 <div class="hero">
-<h1>Explore a Smarter Everyday Life.</h1>
-<p>Learn new skills, solve problems, organize your day and explore useful tools — all in one place.</p>
+<div class="hero-label">WELCOME TO NEXORA</div>
+<h1>Explore Beyond Limits.</h1>
+<p>Your everyday digital space to learn new skills, solve problems, organize your day and discover useful tools.</p>
 </div>
-<input id="homeSearch" placeholder="Search tools, learning, notes..." oninput="searchFeatures()">
+
+<input id="homeSearch" placeholder="🔎 Search tools, learning, notes..." oninput="searchFeatures()">
 <div id="searchMessage" class="small"></div>
-<h2 class="section-title">Explore NEXORA</h2>
+
+<h2 class="section-title">Explore Your Workspace</h2>
 <div class="grid">
-<div class="card feature" data-search="calculator maths mathematics calculation smart tools numbers"><div class="icon">🧮</div><h3>Smart Tools</h3><p>Calculate everyday maths.</p><button onclick="openPage('toolsPage')">Open</button></div>
-<div class="card feature" data-search="planner daily tasks schedule organize routine"><div class="icon">📅</div><h3>Daily Planner</h3><p>Organize your daily tasks.</p><button onclick="openPage('plannerPage')">Open</button></div>
-<div class="card feature" data-search="learning education lessons science geography coding english cybersecurity quiz"><div class="icon">📚</div><h3>Learning Hub</h3><p>Explore topics and take quizzes.</p><button onclick="openPage('learningPage')">Open</button></div>
-<div class="card feature" data-search="problem solver help solutions study technology everyday"><div class="icon">💡</div><h3>Problem Solver</h3><p>Get basic guidance for common problems.</p><button onclick="openPage('problemPage')">Open</button></div>
-<div class="card feature" data-search="translator language translate tamil hindi english spanish french"><div class="icon">🌍</div><h3>Translator</h3><p>Translate text between languages.</p><button onclick="openPage('translatorPage')">Open</button></div>
-<div class="card feature" data-search="assistant ai chatbot questions answers help"><div class="icon">🤖</div><h3>Assistant</h3><p>Ask questions and get basic offline answers.</p><button onclick="openPage('assistantPage')">Open</button></div>
-<div class="card feature" data-search="notes maker writing save ideas notebook"><div class="icon">📝</div><h3>Notes Maker</h3><p>Write and save your notes.</p><button onclick="openPage('notesPage')">Open</button></div>
+
+<div class="card feature" data-search="calculator maths mathematics calculation smart tools numbers">
+<div class="icon">🧮</div><h3>Smart Tools</h3>
+<p>Calculate everyday maths quickly.</p>
+<button onclick="openPage('toolsPage')">Open Tool →</button>
+</div>
+
+<div class="card feature" data-search="planner daily tasks schedule organize routine">
+<div class="icon">📅</div><h3>Daily Planner</h3>
+<p>Organize your tasks and routine.</p>
+<button onclick="openPage('plannerPage')">Open Planner →</button>
+</div>
+
+<div class="card feature" data-search="learning education lessons science geography coding english cybersecurity quiz">
+<div class="icon">📚</div><h3>Learning Hub</h3>
+<p>Explore topics and test your knowledge.</p>
+<button onclick="openPage('learningPage')">Start Learning →</button>
+</div>
+
+<div class="card feature" data-search="problem solver help solutions study technology everyday">
+<div class="icon">💡</div><h3>Problem Solver</h3>
+<p>Get guidance for common problems.</p>
+<button onclick="openPage('problemPage')">Get Guidance →</button>
+</div>
+
+<div class="card feature" data-search="translator language translate tamil hindi english spanish french">
+<div class="icon">🌍</div><h3>Translator</h3>
+<p>Translate text between languages.</p>
+<button onclick="openPage('translatorPage')">Translate →</button>
+</div>
+
+<div class="card feature" data-search="assistant ai chatbot questions answers help">
+<div class="icon">🤖</div><h3>Assistant</h3>
+<p>Ask questions and get basic offline answers.</p>
+<button onclick="openPage('assistantPage')">Ask Assistant →</button>
+</div>
+
+<div class="card feature" data-search="notes maker writing save ideas notebook">
+<div class="icon">📝</div><h3>Notes Maker</h3>
+<p>Write and save your important notes.</p>
+<button onclick="openPage('notesPage')">Open Notes →</button>
+</div>
+
 </div>
 </div>
 
@@ -81,8 +260,9 @@ footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
 <section id="plannerPage" class="page">
 <button class="secondary back" onclick="goHome()">← Home</button>
 <h2>📅 Daily Planner</h2>
+<p class="small">Your saved tasks stay in this browser.</p>
 <input id="taskInput" placeholder="Enter a task...">
-<button onclick="addTask()">Add Task</button>
+<button onclick="addTask()">+ Add Task</button>
 <div id="taskStats" class="result">Loading tasks...</div>
 <div id="taskList"></div>
 </section>
@@ -140,12 +320,14 @@ footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
 <section id="notesPage" class="page">
 <button class="secondary back" onclick="goHome()">← Home</button>
 <h2>📝 Notes Maker</h2>
+<p class="small">Your notes are saved on this device and browser.</p>
 <input id="noteTitle" placeholder="Note title">
 <textarea id="noteInput" placeholder="Write your note..."></textarea>
-<button onclick="addNote()">Save Note</button>
+<button onclick="addNote()">+ Save Note</button>
 <div id="notesList"></div>
 </section>
-<footer>NEXORA. — Explore a Smarter Everyday Life.</footer>
+
+<footer>NEXORA. — Explore Beyond Limits.<br><br>VERSION 3.0</footer>
 </main>
 
 <script>
@@ -229,7 +411,7 @@ $('calcResult').textContent='Answer: '+answer;
 }catch(e){$('calcResult').textContent='Invalid calculation. Example: (25 + 15) * 2'}
 }
 
-/* DAILY PLANNER */
+/* DAILY PLANNER — ORIGINAL STORAGE KEY PRESERVED */
 function getTasks(){return readStore('nexora_tasks',[])}
 function addTask(){
 const text=$('taskInput').value.trim();
@@ -257,6 +439,7 @@ function renderTasks(){
 const tasks=getTasks(),done=tasks.filter(t=>t.done).length;
 $('taskStats').textContent=`Total: ${tasks.length} | Completed: ${done} | Pending: ${tasks.length-done}`;
 $('taskList').innerHTML='';
+if(!tasks.length){$('taskList').innerHTML='<div class="empty">No tasks yet. Add your first task!</div>';return}
 tasks.forEach((task,i)=>{
 const row=document.createElement('div');row.className='item';
 const label=document.createElement('span');
@@ -335,7 +518,9 @@ async function translateText(){
 const text=$('translateInput').value.trim(),from=$('fromLang').value,to=$('toLang').value;
 if(!text){$('translateResult').textContent='Enter text first.';return}
 if(from===to){$('translateResult').textContent=text;return}
-$('translateButton').disabled=true;$('translateButton').textContent='Translating...';$('translateResult').textContent='Please wait...';
+$('translateButton').disabled=true;
+$('translateButton').textContent='Translating...';
+$('translateResult').textContent='Please wait...';
 try{
 const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(from+'|'+to);
 const response=await fetch(url);
@@ -343,8 +528,13 @@ if(!response.ok)throw Error();
 const data=await response.json(),translated=data.responseData&&data.responseData.translatedText;
 if(!translated)throw Error();
 $('translateResult').textContent=translated;
-}catch(e){$('translateResult').textContent='Translation unavailable. Check your internet connection or try again later.'}
-finally{$('translateButton').disabled=false;$('translateButton').textContent='Translate'}
+}catch(e){
+$('translateResult').textContent='Translation unavailable. Check your internet connection or try again later.';
+}
+finally{
+$('translateButton').disabled=false;
+$('translateButton').textContent='Translate';
+}
 }
 
 /* BASIC OFFLINE ASSISTANT */
@@ -363,31 +553,46 @@ else if(q.includes('ai'))answer='AI means Artificial Intelligence. It can help w
 else if(q.includes('money')||q.includes('budget'))answer='A simple budget tracks money coming in and money going out. Separate essential needs from optional spending.';
 const history=$('chatHistory'),row=document.createElement('p');
 row.textContent='You: '+input+'\nNEXORA: '+answer;
-history.append(row);$('assistantInput').value='';history.scrollTop=history.scrollHeight;
+history.append(row);
+$('assistantInput').value='';
+history.scrollTop=history.scrollHeight;
 }
-function clearChat(){$('chatHistory').textContent='Chat cleared. Ask me a question!'}
+function clearChat(){
+$('chatHistory').textContent='Chat cleared. Ask me a question!';
+}
 
-/* NOTES */
+/* NOTES — ORIGINAL STORAGE KEY PRESERVED */
 function getNotes(){return readStore('nexora_notes',[])}
 function addNote(){
 const title=$('noteTitle').value.trim(),body=$('noteInput').value.trim();
 if(!title&&!body)return alert('Write a title or note first.');
-const notes=getNotes();notes.unshift({title:title||'Untitled',body});
+const notes=getNotes();
+notes.unshift({title:title||'Untitled',body});
 saveStore('nexora_notes',notes);
-$('noteTitle').value='';$('noteInput').value='';renderNotes();
+$('noteTitle').value='';
+$('noteInput').value='';
+renderNotes();
 }
 function deleteNote(index){
-const notes=getNotes();notes.splice(index,1);saveStore('nexora_notes',notes);renderNotes();
+const notes=getNotes();
+notes.splice(index,1);
+saveStore('nexora_notes',notes);
+renderNotes();
 }
 function renderNotes(){
-const notes=getNotes();$('notesList').innerHTML='';
-if(!notes.length){$('notesList').textContent='No saved notes yet.';return}
+const notes=getNotes();
+$('notesList').innerHTML='';
+if(!notes.length){
+$('notesList').innerHTML='<div class="empty">No saved notes yet.</div>';
+return;
+}
 notes.forEach((note,i)=>{
 const box=document.createElement('div');box.className='lesson';
 const title=document.createElement('h3');title.textContent=note.title||'Untitled';
 const body=document.createElement('p');body.textContent=note.body||'';
 const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteNote(i);
-box.append(title,body,del);$('notesList').append(box);
+box.append(title,body,del);
+$('notesList').append(box);
 });
 }
 
@@ -396,14 +601,14 @@ renderLessons();
 searchFeatures();
 </script>
 
-<!-- NEXORA SERVICE WORKER REGISTRATION -->
+<!-- SERVICE WORKER -->
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("NEXORA Service Worker registered"))
-      .catch((error) => console.error("NEXORA Service Worker error:", error));
-  });
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.then(()=>console.log("NEXORA V3 Service Worker registered"))
+.catch(error=>console.error("Service Worker error:",error));
+});
 }
 </script>
 </body>
